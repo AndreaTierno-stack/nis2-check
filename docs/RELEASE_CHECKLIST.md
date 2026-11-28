@@ -94,10 +94,15 @@ Da eseguire solo su decisione nel Project, non in S4.2. In quest'ordine:
 
 ## Dopo il post di rilascio
 
-- [ ] Rimuovere l'alias `nis2-check-three.vercel.app` dal progetto Vercel quando
-  `ambito-nis2.vercel.app` è l'unico in circolazione (nessun link pubblicato verso il vecchio alias:
-  post, README, KB, release). Poi richiesta anonima: `ambito-nis2.vercel.app` 200, vecchio alias
-  non più servito dal progetto.
+- [x] Verifica dei riferimenti al vecchio alias (2026-11-28): nessun link vivo verso
+  `nis2-check-three.vercel.app` in README, `docs/releases/`, test e2e e configurazione dell'app di
+  nis2-check, né nel README della KB; restano solo menzioni storiche in `docs/STATUS.md`,
+  `docs/ARCHITECTURE.md` e in questa checklist. Su Vercel il vecchio alias è un dominio del progetto
+  (accanto a `ambito-nis2.vercel.app`), non solo un alias di deployment.
+- [ ] Rimuovere `nis2-check-three.vercel.app` dai domini del progetto Vercel (azione dell'autore:
+  Settings → Domains → Remove, oppure
+  `curl -X DELETE "https://api.vercel.com/v9/projects/prj_eEKbLen6DVeWqvGuH7MVar13mBsa/domains/nis2-check-three.vercel.app" -H "Authorization: Bearer $VERCEL_TOKEN"`).
+  Poi richiesta anonima: `ambito-nis2.vercel.app` 200, vecchio alias non più servito dal progetto.
 
 ## Enumerazione completa dei percorsi
 
